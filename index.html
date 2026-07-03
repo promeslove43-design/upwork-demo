@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTech | Next-Gen SaaS Solution</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600 tracking-tight">Smart<span class="text-gray-900">Tech</span></a>
+            <nav class="hidden md:flex space-x-8 font-medium text-gray-600">
+                <a href="#features" class="hover:text-indigo-600 transition">Features</a>
+                <a href="#analytics" class="hover:text-indigo-600 transition">Analytics</a>
+                <a href="#pricing" class="hover:text-indigo-600 transition">Pricing</a>
+            </nav>
+            <a href="#get-started" class="bg-indigo-600 text-white px-5 py-2.5 rounded-full font-medium hover:bg-indigo-700 transition hidden md:block">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 bg-gradient-to-b from-indigo-50 to-white">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6 leading-tight">
+                Optimize Your Workflow With <span class="text-indigo-600">Smart Analytics</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Track, analyze, and scale your business operations with our all-in-one cloud platform. Built for modern teams.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="bg-indigo-600 text-white px-8 py-3.5 rounded-full font-medium text-lg hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition">Start Free Trial</a>
+                <a href="#" class="bg-white border border-gray-300 text-gray-700 px-8 py-3.5 rounded-full font-medium text-lg hover:bg-gray-50 transition">Watch Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Powerful Features</h2>
+            <p class="text-gray-600">Everything you need to manage your digital assets effectively.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-xl mb-6">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Real-time Data</h3>
+                <p class="text-gray-600">Get instant updates on market trends and user behavior with sub-second latency.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-xl mb-6">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Bank-Grade Security</h3>
+                <p class="text-gray-600">Your data is protected with end-to-end encryption and multi-layer authentication.</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-indigo-600 text-xl mb-6">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Automation Hub</h3>
+                <p class="text-gray-600">Automate repetitive tasks with our intuitive drag-and-drop workflow builder.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Preview/Interactive Section -->
+    <section id="analytics" class="py-16 bg-gray-900 text-white px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Interactive Performance Simulator</h2>
+            <p class="text-gray-400 mb-8">Adjust the scale to see projected efficiency gains.</p>
+            
+            <div class="bg-gray-800 p-8 rounded-2xl max-w-md mx-auto shadow-inner">
+                <label for="speedRange" class="block text-sm font-medium mb-4 text-gray-300">Increase Operation Speed:</label>
+                <input type="range" id="speedRange" min="1" max="100" value="50" class="w-full accent-indigo-500 mb-6 cursor-pointer">
+                <div class="text-2xl font-semibold">
+                    Efficiency Boost: <span id="speedValue" class="text-emerald-400 font-mono">50%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 SmartTech Inc. Built as a high-performance portfolio demo.</p>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        const slider = document.getElementById('speedRange');
+        const output = document.getElementById('speedValue');
+        
+        slider.oninput = function() {
+            output.innerHTML = this.value + "%";
+            // Dynamic color shift based on value
+            if(this.value > 75) {
+                output.className = "text-cyan-400 font-mono font-bold";
+            } else {
+                output.className = "text-emerald-400 font-mono";
+            }
+        }
+    </script>
+</body>
+</html>
